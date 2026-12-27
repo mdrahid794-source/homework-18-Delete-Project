@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #09090b;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(
+    circle,
+    rgba(239, 68, 68, 0.18) 0%,
+    rgba(9, 9, 11, 0) 70%
+  );
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.delete-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(24, 24, 27, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 36px 32px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 410px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.icon-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 20px auto;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #f87171;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+  transition: all 0.3s ease;
+}
+
+.delete-card h2 {
+  font-size: 1.4rem;
+  color: #f4f4f5;
+  margin-bottom: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.delete-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  color: #ffffff;
+  background-color: rgba(9, 9, 11, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  margin-bottom: 18px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.delete-input::placeholder {
+  color: #71717a;
+}
+
+.delete-input:focus {
+  border-color: #ef4444;
+  background-color: rgba(9, 9, 11, 0.9);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.delete-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px -6px rgba(239, 68, 68, 0.5);
+  transition: all 0.25s ease;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(239, 68, 68, 0.65);
+}
+
+.delete-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.delete-btn:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: #52525b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.status-msg {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #34d399;
+  min-height: 20px;
+}
